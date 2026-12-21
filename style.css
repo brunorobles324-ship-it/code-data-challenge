@@ -1,5 +1,23 @@
 
-/* CONFIGURACION GENERAL */
+/* =========================================
+   CODE & DATA CHALLENGE
+   HOJA DE ESTILOS PRINCIPAL
+========================================= */
+
+/* 1. CONFIGURACION GENERAL */
+
+:root {
+    --blue: #3978ed;
+    --purple: #8155e8;
+    --green: #13b89a;
+    --orange: #f59e0b;
+    --pink: #e84d9b;
+    --red: #ef4444;
+
+    --text: #17243a;
+    --muted: #8490a3;
+    --border: #e5eaf2;
+}
 
 * {
     margin: 0;
@@ -13,21 +31,27 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    background: #f7f9fc;
-    color: #17243a;
+    background: linear-gradient(135deg, #f4f7ff, #f9f5ff, #f0fbff);
+    background-attachment: fixed;
+    color: var(--text);
+}
+
+.hidden {
+    display: none !important;
 }
 
 
-/* BARRA DE NAVEGACION */
+/* 2. BARRA DE NAVEGACION */
 
 .navbar {
-    height: 75px;
+    min-height: 75px;
     padding: 0 8%;
     background: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #e8edf3;
+    box-shadow: 0 4px 20px rgba(50, 70, 120, 0.06);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -36,12 +60,13 @@ body {
 .logo {
     font-size: 22px;
     font-weight: bold;
-    color: #17243a;
+    color: var(--text);
     text-decoration: none;
+    letter-spacing: 1px;
 }
 
 .logo span {
-    color: #3978ed;
+    color: var(--blue);
 }
 
 nav {
@@ -56,36 +81,95 @@ nav a {
 }
 
 nav a:hover {
-    color: #3978ed;
+    color: var(--blue);
 }
 
 .user-points {
-    background: #eef4ff;
-    color: #3978ed;
+    background: linear-gradient(135deg, #e8efff, #eee8ff);
+    color: var(--blue);
     padding: 11px 16px;
+    border: 1px solid #dce5ff;
     border-radius: 20px;
     font-weight: bold;
     font-size: 13px;
 }
 
+.user-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-/* PRESENTACION */
+.user-account span {
+    color: #526078;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.user-account button {
+    border: none;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: white;
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.user-account button:hover {
+    filter: brightness(1.1);
+}
+
+
+/* 3. PRESENTACION PRINCIPAL */
 
 .hero {
-    background: white;
+    position: relative;
+    background: linear-gradient(120deg, #ffffff, #edf2ff, #f5edff);
     margin: 35px auto;
     width: 84%;
     min-height: 330px;
+    border: 1px solid #e3e8ff;
     border-radius: 18px;
     padding: 55px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     overflow: hidden;
+    box-shadow: 0 15px 40px rgba(67, 86, 150, 0.09);
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 230px;
+    height: 230px;
+    background: radial-gradient(circle, #a9baff70, transparent 70%);
+    top: -80px;
+    right: 10%;
+}
+
+.hero::after {
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, #d8aaff55, transparent 70%);
+    bottom: -80px;
+    right: 35%;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
 }
 
 .tag {
-    color: #3978ed;
+    color: var(--blue);
     font-size: 11px;
     letter-spacing: 2px;
     font-weight: bold;
@@ -100,7 +184,7 @@ nav a:hover {
 
 .hero h1 span {
     display: block;
-    color: #3978ed;
+    color: var(--blue);
 }
 
 .hero p {
@@ -110,31 +194,35 @@ nav a:hover {
     margin-bottom: 28px;
 }
 
+.hero-icon {
+    font-size: 100px;
+    font-weight: bold;
+    color: var(--blue);
+    background: linear-gradient(135deg, #e4eaff, #eee3ff);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px #7185e52b;
+}
+
 .main-button {
     display: inline-block;
-    background: #3978ed;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
     color: white;
     text-decoration: none;
     padding: 14px 23px;
     border-radius: 8px;
     font-weight: bold;
+    box-shadow: 0 7px 18px #3978ed35;
+    transition: 0.3s;
 }
 
 .main-button:hover {
-    background: #245fc9;
-}
-
-.hero-icon {
-    font-size: 100px;
-    font-weight: bold;
-    color: #3978ed;
-    background: #eef4ff;
-    padding: 40px;
-    border-radius: 25px;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #3978ed50;
 }
 
 
-/* ESTADISTICAS */
+/* 4. ESTADISTICAS */
 
 .stats {
     width: 84%;
@@ -145,10 +233,27 @@ nav a:hover {
 }
 
 .stat-card {
-    background: white;
     padding: 25px;
-    border: 1px solid #e8edf3;
+    border: 1px solid #e5e9ff;
     border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(50, 70, 120, 0.05);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card:nth-child(1) {
+    background: linear-gradient(135deg, #fff, #edf2ff);
+}
+
+.stat-card:nth-child(2) {
+    background: linear-gradient(135deg, #fff, #f1eaff);
+}
+
+.stat-card:nth-child(3) {
+    background: linear-gradient(135deg, #fff, #e7fbf6);
 }
 
 .stat-card span {
@@ -161,12 +266,12 @@ nav a:hover {
 }
 
 .stat-card p {
-    color: #8490a3;
+    color: var(--muted);
     font-size: 14px;
 }
 
 
-/* SECCION DE JUEGOS */
+/* 5. SECCION DE JUEGOS */
 
 .games-section,
 .progress-section {
@@ -181,7 +286,7 @@ nav a:hover {
 }
 
 .section-heading p {
-    color: #8490a3;
+    color: var(--muted);
 }
 
 .games-grid {
@@ -192,18 +297,107 @@ nav a:hover {
 }
 
 .game-card {
-    background: white;
+    position: relative;
+    overflow: hidden;
     padding: 25px;
-    border: 1px solid #e8edf3;
+    border: 1px solid transparent;
     border-radius: 13px;
-    transition: 0.2s;
+    box-shadow: 0 8px 25px rgba(40, 55, 100, 0.06);
+    transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s;
 }
 
 .game-card:hover {
-    transform: translateY(-5px);
-    border-color: #3978ed;
-    box-shadow: 0 10px 25px #1d355710;
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(40, 55, 100, 0.13);
 }
+
+
+/* JUEGO 1: PROGRAMACION */
+
+.game-card:nth-child(1) {
+    background: linear-gradient(145deg, #fff, #eeeaff);
+    border-color: #ddd3ff;
+}
+
+.game-card:nth-child(1) .game-icon {
+    background: #e4dcff;
+    color: #7549d8;
+}
+
+.game-card:nth-child(1) button {
+    background: linear-gradient(135deg, #8155e8, #6240c6);
+}
+
+
+/* JUEGO 2: BASES DE DATOS */
+
+.game-card:nth-child(2) {
+    background: linear-gradient(145deg, #fff, #e4fbf5);
+    border-color: #c7f1e5;
+}
+
+.game-card:nth-child(2) .game-icon {
+    background: #d2f7eb;
+    color: #079879;
+}
+
+.game-card:nth-child(2) button {
+    background: linear-gradient(135deg, #13b89a, #079879);
+}
+
+
+/* JUEGO 3: ORDENA EL CODIGO */
+
+.game-card:nth-child(3) {
+    background: linear-gradient(145deg, #fff, #fff2df);
+    border-color: #ffe1b8;
+}
+
+.game-card:nth-child(3) .game-icon {
+    background: #ffe6c4;
+    color: #e58a16;
+}
+
+.game-card:nth-child(3) button {
+    background: linear-gradient(135deg, #f5a623, #e47a12);
+}
+
+
+/* JUEGO 4: MEMORIA */
+
+.game-card:nth-child(4) {
+    background: linear-gradient(145deg, #fff, #ffeafa);
+    border-color: #f8d2ef;
+}
+
+.game-card:nth-child(4) .game-icon {
+    background: #fbdcf3;
+    color: #d3449b;
+}
+
+.game-card:nth-child(4) button {
+    background: linear-gradient(135deg, #e84d9b, #bd368b);
+}
+
+
+/* JUEGO 5: RETO CONTRA EL TIEMPO */
+
+.game-card:nth-child(5) {
+    background: linear-gradient(145deg, #fff, #ffebeb);
+    border-color: #ffd2d2;
+}
+
+.game-card:nth-child(5) .game-icon {
+    background: #ffdddd;
+    color: #e34b4b;
+}
+
+.game-card:nth-child(5) button {
+    background: linear-gradient(135deg, #ef5555, #d83245);
+}
+
+
+/* ICONOS DE JUEGOS */
 
 .game-icon {
     width: 55px;
@@ -211,9 +405,10 @@ nav a:hover {
     display: grid;
     place-items: center;
     border-radius: 12px;
-    background: #eef4ff;
     font-size: 27px;
     margin-bottom: 18px;
+    animation: logoFloat 3s ease-in-out infinite;
+    will-change: transform;
 }
 
 .game-card h3 {
@@ -221,7 +416,7 @@ nav a:hover {
 }
 
 .game-card p {
-    color: #8490a3;
+    color: var(--muted);
     font-size: 14px;
     line-height: 1.6;
     min-height: 65px;
@@ -230,28 +425,185 @@ nav a:hover {
 .game-card button {
     width: 100%;
     border: none;
-    background: #3978ed;
     color: white;
     padding: 13px;
     border-radius: 7px;
     margin-top: 20px;
     cursor: pointer;
     font-weight: bold;
+    transition: 0.25s;
 }
 
 .game-card button:hover {
-    background: #245fc9;
+    filter: brightness(1.08);
+    transform: scale(1.02);
 }
 
 
-/* PROGRESO */
+/* =========================================
+   6. NUEVOS JUEGOS Y SISTEMA DE CANDADOS
+========================================= */
+
+
+/* ETIQUETA DE BLOQUEO */
+
+.lock-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    margin-bottom: 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    background: #e9edf4;
+    color: #637087;
+    transition: 0.3s;
+}
+
+
+/* TARJETAS BLOQUEADAS */
+
+.extra-game-card.locked-game {
+    opacity: 0.72;
+    filter: saturate(0.65);
+}
+
+.extra-game-card.locked-game:hover {
+    opacity: 0.9;
+    filter: saturate(0.85);
+}
+
+.extra-game-card.locked-game .lock-label {
+    background: #e7eaf0;
+    color: #68758a;
+}
+
+.extra-game-card.locked-game button {
+    background: linear-gradient(135deg, #8490a3, #657187) !important;
+    cursor: not-allowed;
+}
+
+.extra-game-card.locked-game button:hover {
+    filter: none;
+    transform: none;
+}
+
+
+/* TARJETAS DESBLOQUEADAS */
+
+.extra-game-card.unlocked-game {
+    opacity: 1;
+    filter: none;
+}
+
+.extra-game-card.unlocked-game .lock-label {
+    background: #dcf8e9;
+    color: #16834a;
+}
+
+.extra-game-card.unlocked-game button {
+    cursor: pointer;
+}
+
+
+/* JUEGO 6: DEPURACION */
+
+.extra-game-card[data-game="debugging"] {
+    background: linear-gradient(145deg, #fff, #e8f4ff);
+    border-color: #c7e4ff;
+}
+
+.extra-game-card[data-game="debugging"] .game-icon {
+    background: #d7ebff;
+    color: #2675c9;
+}
+
+.extra-game-card[data-game="debugging"] button {
+    background: linear-gradient(135deg, #398be5, #2465bd);
+}
+
+
+/* JUEGO 7: LOGICA */
+
+.extra-game-card[data-game="logic"] {
+    background: linear-gradient(145deg, #fff, #fff4df);
+    border-color: #ffe1a9;
+}
+
+.extra-game-card[data-game="logic"] .game-icon {
+    background: #ffebc4;
+    color: #d58a17;
+}
+
+.extra-game-card[data-game="logic"] button {
+    background: linear-gradient(135deg, #efa928, #d47c12);
+}
+
+
+/* JUEGO 8: MAESTRO SQL */
+
+.extra-game-card[data-game="sqlmaster"] {
+    background: linear-gradient(145deg, #fff, #e5f8ff);
+    border-color: #c5eafa;
+}
+
+.extra-game-card[data-game="sqlmaster"] .game-icon {
+    background: #d6f1ff;
+    color: #1683a9;
+}
+
+.extra-game-card[data-game="sqlmaster"] button {
+    background: linear-gradient(135deg, #26a5ca, #167ba7);
+}
+
+
+/* JUEGO 9: ALGORITMOS */
+
+.extra-game-card[data-game="algorithms"] {
+    background: linear-gradient(145deg, #fff, #f1eaff);
+    border-color: #ded0ff;
+}
+
+.extra-game-card[data-game="algorithms"] .game-icon {
+    background: #e5dcff;
+    color: #8055d6;
+}
+
+.extra-game-card[data-game="algorithms"] button {
+    background: linear-gradient(135deg, #9565e8, #7045c6);
+}
+
+
+/* JUEGO 10: RETO FINAL */
+
+.extra-game-card[data-game="final"] {
+    background: linear-gradient(145deg, #fff, #fff0e5);
+    border-color: #ffdac1;
+}
+
+.extra-game-card[data-game="final"] .game-icon {
+    background: #ffe3ce;
+    color: #df742f;
+}
+
+.extra-game-card[data-game="final"] button {
+    background: linear-gradient(135deg, #f18b45, #d65d29);
+}
+
+
+/* =========================================
+   7. PROGRESO
+========================================= */
 
 .progress-card {
-    background: white;
-    border: 1px solid #e8edf3;
+    background: linear-gradient(120deg, #fff, #eef3ff);
+    border: 1px solid var(--border);
     padding: 30px;
     border-radius: 13px;
     margin-top: 25px;
+    box-shadow: 0 8px 25px rgba(40, 55, 100, 0.05);
 }
 
 .progress-info {
@@ -263,7 +615,7 @@ nav a:hover {
 
 .progress-info p,
 #nextLevel {
-    color: #8490a3;
+    color: var(--muted);
     font-size: 13px;
     margin-top: 7px;
 }
@@ -278,40 +630,51 @@ nav a:hover {
 #progressFill {
     height: 100%;
     width: 0%;
-    background: #3978ed;
+    background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
     transition: width 0.4s;
 }
 
 
-/* AREA DE LOS JUEGOS */
+/* =========================================
+   8. AREA DE LOS JUEGOS
+========================================= */
 
 .game-area {
     width: 84%;
-    margin: 35px auto 70px;
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    border: 1px solid #e8edf3;
+    max-width: 1100px;
     min-height: 400px;
+    margin: 35px auto 70px;
+    padding: 30px;
+    background: linear-gradient(145deg, #fff, #f5f6ff);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 12px 35px rgba(40, 55, 100, 0.08);
 }
 
 .game-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
     margin-bottom: 35px;
 }
 
+.game-score {
+    color: var(--blue);
+    font-weight: bold;
+}
+
 .back-button {
-    background: #eef4ff;
-    color: #3978ed;
+    background: #edf2fa;
+    color: #34445e;
     border: none;
-    padding: 11px 16px;
-    border-radius: 7px;
+    padding: 12px 18px;
+    border-radius: 9px;
     cursor: pointer;
 }
 
 .game-content {
+    width: 100%;
     max-width: 700px;
     margin: 0 auto;
 }
@@ -324,6 +687,45 @@ nav a:hover {
     color: #758198;
     line-height: 1.6;
     margin-bottom: 20px;
+}
+
+.game-panel {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 18px;
+    padding: 35px;
+    max-width: 750px;
+    margin: 0 auto;
+    box-shadow: 0 8px 25px rgba(20, 40, 80, 0.04);
+}
+
+.game-panel h2 {
+    color: #1d2939;
+    margin: 15px 0;
+}
+
+.game-panel > p {
+    color: #718096;
+    line-height: 1.6;
+}
+
+.question-number {
+    color: var(--blue);
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.game-question {
+    color: #25334a;
+    font-size: 21px;
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+.answer-list {
+    display: grid;
+    gap: 12px;
+    margin: 25px 0;
 }
 
 .answer-button,
@@ -339,9 +741,20 @@ nav a:hover {
     color: #17243a;
 }
 
-.answer-button:hover,
+.answer-list .answer-button {
+    padding: 16px;
+    margin: 0;
+    border-color: #dce4f0;
+    background: #f8faff;
+    border-radius: 10px;
+    font-size: 15px;
+    color: #26364d;
+    transition: 0.2s;
+}
+
+.answer-button:hover:not(:disabled),
 .action-button:hover {
-    border-color: #3978ed;
+    border-color: var(--blue);
     background: #eef4ff;
 }
 
@@ -367,182 +780,14 @@ nav a:hover {
     background: #eef4ff;
 }
 
-.hidden {
-    display: none !important;
-}
-
-
-/* PIE DE PAGINA */
-
-footer {
-    text-align: center;
-    background: white;
-    border-top: 1px solid #e8edf3;
-    padding: 35px;
-    color: #8490a3;
-    line-height: 2;
-    font-size: 13px;
-}
-
-footer h3 {
-    color: #17243a;
-    font-size: 17px;
-}
-
-
-/* ADAPTACION PARA CELULARES */
-
-@media (max-width: 800px) {
-
-    .navbar {
-        padding: 15px 5%;
-        height: auto;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    nav {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        gap: 20px;
-    }
-
-    .hero,
-    .stats,
-    .games-section,
-    .progress-section,
-    .game-area {
-        width: 92%;
-    }
-
-    .hero {
-        padding: 30px;
-    }
-
-    .hero-icon {
-        display: none;
-    }
-
-    .games-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 520px) {
-
-    .stats,
-    .games-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    .progress-info {
-        flex-direction: column;
-    }
-
-}
-
-/* =====================================
-   ESTILOS DE LOS JUEGOS
-===================================== */
-
-.game-area {
-    max-width: 1100px;
-    margin: 45px auto;
-    padding: 25px;
-}
-
-.game-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.game-score {
-    color: #3978e8;
-    font-weight: bold;
-}
-
-.game-content {
-    width: 100%;
-}
-
-.game-panel {
-    background: white;
-    border: 1px solid #e5eaf2;
-    border-radius: 18px;
-    padding: 35px;
-    max-width: 750px;
-    margin: 0 auto;
-    box-shadow: 0 8px 25px rgba(20, 40, 80, 0.04);
-}
-
-.game-panel h2 {
-    color: #1d2939;
-    margin: 15px 0;
-}
-
-.game-panel > p {
-    color: #718096;
-    line-height: 1.6;
-}
-
-.question-number {
-    color: #3978e8;
-    font-weight: bold;
-    margin-top: 25px;
-}
-
-.game-question {
-    color: #25334a;
-    font-size: 21px;
-    margin: 20px 0;
-    line-height: 1.5;
-}
-
-.answer-list {
-    display: grid;
-    gap: 12px;
-    margin: 25px 0;
-}
-
-.answer-button {
-    width: 100%;
-    text-align: left;
-    padding: 16px;
-    border: 1px solid #dce4f0;
-    background: #f8faff;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 15px;
-    color: #26364d;
-    transition: 0.2s;
-}
-
-.answer-button:hover:not(:disabled) {
-    background: #eaf1ff;
-    border-color: #3978e8;
-}
-
-.answer-button:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}
-
 .game-feedback {
-    color: #3978e8;
+    color: var(--blue);
     font-weight: bold;
     margin: 18px 0;
 }
 
 .next-button {
-    background: #3978e8;
+    background: var(--blue);
     color: white;
     border: none;
     padding: 13px 22px;
@@ -553,16 +798,7 @@ footer h3 {
 }
 
 .next-button:hover {
-    background: #2864ca;
-}
-
-.back-button {
-    background: #edf2fa;
-    color: #34445e;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 9px;
-    cursor: pointer;
+    filter: brightness(0.9);
 }
 
 .selected-code {
@@ -606,17 +842,489 @@ footer h3 {
 }
 
 .result-panel h1 {
-    color: #3978e8;
+    color: var(--blue);
     margin: 25px 0;
 }
 
 #timerDisplay {
-    color: #3978e8;
+    color: var(--blue);
     font-size: 25px;
     margin: 25px 0;
 }
 
+
+/* NOTIFICACIONES DE DESBLOQUEO */
+
+.unlock-notification {
+    margin: 25px auto;
+    padding: 20px;
+    max-width: 450px;
+    border: 1px solid #bcebd0;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #edfff4, #e4f8ff);
+    color: #187c4a;
+}
+
+.unlock-notification h3 {
+    margin-bottom: 12px;
+}
+
+.unlock-notification p {
+    margin: 7px 0;
+    font-weight: bold;
+}
+
+.level-up-message {
+    margin: 20px 0;
+    color: #8155e8;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   9. COLORES INDIVIDUALES DE LOS JUEGOS
+========================================= */
+
+
+/* PROGRAMACION */
+
+.theme-programming .game-area {
+    background: linear-gradient(145deg, #f4f0ff, #fff);
+    border-color: #d9caff;
+}
+
+.theme-programming .game-panel {
+    border-top: 5px solid var(--purple);
+}
+
+.theme-programming .question-number,
+.theme-programming .game-feedback,
+.theme-programming .game-score,
+.theme-programming #timerDisplay {
+    color: var(--purple);
+}
+
+.theme-programming .next-button {
+    background: var(--purple);
+}
+
+
+/* BASES DE DATOS */
+
+.theme-database .game-area {
+    background: linear-gradient(145deg, #eafff8, #fff);
+    border-color: #b9efdf;
+}
+
+.theme-database .game-panel {
+    border-top: 5px solid var(--green);
+}
+
+.theme-database .question-number,
+.theme-database .game-feedback,
+.theme-database .game-score,
+.theme-database #timerDisplay {
+    color: #079879;
+}
+
+.theme-database .next-button {
+    background: var(--green);
+}
+
+
+/* ORDENAR CODIGO */
+
+.theme-ordering .game-area {
+    background: linear-gradient(145deg, #fff5e8, #fff);
+    border-color: #ffdfb5;
+}
+
+.theme-ordering .game-panel {
+    border-top: 5px solid var(--orange);
+}
+
+.theme-ordering .question-number,
+.theme-ordering .game-feedback,
+.theme-ordering .game-score {
+    color: #e58a16;
+}
+
+.theme-ordering .next-button {
+    background: #e58a16;
+}
+
+
+/* MEMORIA */
+
+.theme-memory .game-area {
+    background: linear-gradient(145deg, #fff0fa, #fff);
+    border-color: #f5cde9;
+}
+
+.theme-memory .game-panel {
+    border-top: 5px solid var(--pink);
+}
+
+.theme-memory .question-number,
+.theme-memory .game-feedback,
+.theme-memory .game-score {
+    color: var(--pink);
+}
+
+.theme-memory .memory-card {
+    background: #fbdcf3;
+    color: #bd368b;
+}
+
+.theme-memory .memory-card:hover {
+    background: #f6c5e8;
+}
+
+.theme-memory .next-button {
+    background: var(--pink);
+}
+
+
+/* RETO CONTRA EL TIEMPO */
+
+.theme-timer .game-area {
+    background: linear-gradient(145deg, #fff0f0, #fff);
+    border-color: #ffd0d0;
+}
+
+.theme-timer .game-panel {
+    border-top: 5px solid var(--red);
+}
+
+.theme-timer .question-number,
+.theme-timer .game-feedback,
+.theme-timer .game-score,
+.theme-timer #timerDisplay {
+    color: var(--red);
+}
+
+.theme-timer .next-button {
+    background: var(--red);
+}
+
+
+/* DEPURACION */
+
+.theme-debugging .game-area {
+    background: linear-gradient(145deg, #eaf5ff, #fff);
+    border-color: #c7e4ff;
+}
+
+.theme-debugging .game-panel {
+    border-top: 5px solid #398be5;
+}
+
+.theme-debugging .question-number,
+.theme-debugging .game-feedback,
+.theme-debugging .game-score {
+    color: #2675c9;
+}
+
+.theme-debugging .next-button {
+    background: #398be5;
+}
+
+
+/* LOGICA */
+
+.theme-logic .game-area {
+    background: linear-gradient(145deg, #fff5e5, #fff);
+    border-color: #ffe1a9;
+}
+
+.theme-logic .game-panel {
+    border-top: 5px solid #efa928;
+}
+
+.theme-logic .question-number,
+.theme-logic .game-feedback,
+.theme-logic .game-score {
+    color: #d58a17;
+}
+
+.theme-logic .next-button {
+    background: #efa928;
+}
+
+
+/* MAESTRO SQL */
+
+.theme-sqlmaster .game-area {
+    background: linear-gradient(145deg, #eafaff, #fff);
+    border-color: #c5eafa;
+}
+
+.theme-sqlmaster .game-panel {
+    border-top: 5px solid #26a5ca;
+}
+
+.theme-sqlmaster .question-number,
+.theme-sqlmaster .game-feedback,
+.theme-sqlmaster .game-score {
+    color: #1683a9;
+}
+
+.theme-sqlmaster .next-button {
+    background: #26a5ca;
+}
+
+
+/* ALGORITMOS */
+
+.theme-algorithms .game-area {
+    background: linear-gradient(145deg, #f3edff, #fff);
+    border-color: #ded0ff;
+}
+
+.theme-algorithms .game-panel {
+    border-top: 5px solid #9565e8;
+}
+
+.theme-algorithms .question-number,
+.theme-algorithms .game-feedback,
+.theme-algorithms .game-score {
+    color: #8055d6;
+}
+
+.theme-algorithms .next-button {
+    background: #9565e8;
+}
+
+
+/* RETO FINAL */
+
+.theme-final .game-area {
+    background: linear-gradient(145deg, #fff2e8, #fff);
+    border-color: #ffdac1;
+}
+
+.theme-final .game-panel {
+    border-top: 5px solid #f18b45;
+}
+
+.theme-final .question-number,
+.theme-final .game-feedback,
+.theme-final .game-score {
+    color: #df742f;
+}
+
+.theme-final .next-button {
+    background: #e97836;
+}
+
+
+/* =========================================
+   10. REGISTRO E INICIO DE SESION
+========================================= */
+
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #dce7ff, transparent 35%),
+        radial-gradient(circle at 85% 80%, #eadcff, transparent 35%),
+        #f4f7fc;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    background: white;
+    border: 1px solid #e7eaff;
+    border-radius: 18px;
+    box-shadow: 0 18px 50px rgba(55, 70, 130, 0.12);
+    text-align: center;
+}
+
+.auth-logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #172554;
+    margin-bottom: 25px;
+}
+
+.auth-logo span {
+    color: #2563eb;
+}
+
+.auth-card h1 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.auth-tabs button {
+    flex: 1;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 8px;
+    background: #eaf0fb;
+    color: #334155;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.auth-tabs button.active {
+    background: #2563eb;
+    color: white;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 10px;
+}
+
+.auth-card label {
+    font-weight: bold;
+    color: #334155;
+    margin-top: 8px;
+}
+
+.auth-card input {
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.auth-card input:focus {
+    border-color: #2563eb;
+}
+
+.auth-button {
+    margin-top: 18px;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-button:hover {
+    background: #1d4ed8;
+}
+
+.auth-message {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.auth-card small {
+    display: block;
+    margin-top: 20px;
+    color: #94a3b8;
+}
+
+
+/* =========================================
+   11. PIE DE PAGINA
+========================================= */
+
+footer {
+    text-align: center;
+    background: white;
+    border-top: 1px solid #e8edf3;
+    padding: 35px;
+    color: var(--muted);
+    line-height: 2;
+    font-size: 13px;
+}
+
+footer h3 {
+    color: var(--text);
+    font-size: 17px;
+}
+
+
+/* =========================================
+   12. ANIMACIONES
+========================================= */
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =========================================
+   13. ADAPTACION A TABLETS Y CELULARES
+========================================= */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 15px 5%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .user-account {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero,
+    .stats,
+    .games-section,
+    .progress-section,
+    .game-area {
+        width: 92%;
+    }
+
+    .hero {
+        padding: 30px;
+    }
+
+    .hero-icon {
+        display: none;
+    }
+
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 600px) {
+
     .game-area {
         padding: 15px;
     }
@@ -637,5 +1345,25 @@ footer h3 {
     .game-top {
         align-items: flex-start;
         flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .stats,
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .progress-info {
+        flex-direction: column;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
     }
 }
