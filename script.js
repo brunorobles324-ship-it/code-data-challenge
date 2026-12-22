@@ -38,35 +38,35 @@ const games = [
         title: "Reto de depuración",
         description: "Encuentra errores en pequeños fragmentos de código.",
         icon: "🐞",
-        level: 10
+        level: 3
     },
     {
         id: "logic",
         title: "Desafío de lógica",
         description: "Resuelve problemas utilizando tu razonamiento.",
         icon: "🧠",
-        level: 20
+        level: 5
     },
     {
         id: "sqlmaster",
         title: "Maestro de bases de datos",
         description: "Demuestra tus conocimientos sobre SQL y datos.",
         icon: "🗄️",
-        level: 30
+        level: 7
     },
     {
         id: "algorithms",
         title: "Desafío de algoritmos",
         description: "Aprende a organizar instrucciones para resolver problemas.",
         icon: "⚙️",
-        level: 40
+        level: 9
     },
     {
         id: "final",
         title: "Reto final",
         description: "Pon a prueba todo lo que has aprendido.",
         icon: "🏆",
-        level: 50
+        level: 12
     }
 ];
 
@@ -1301,7 +1301,6 @@ function updateStats() {
     document.getElementById("totalPoints").textContent = points;
     document.getElementById("userLevel").textContent = level;
 
-    // Mostrar el nombre del usuario en el título del progreso.
     document.getElementById("progressTitle").textContent =
         currentUser ? currentUser.name : "Mi progreso";
 
@@ -1334,25 +1333,18 @@ function updateStats() {
 
 function showHome() {
 
-    // Detener cualquier cronómetro activo.
     clearInterval(currentTimer);
     currentTimer = null;
 
-    // Evitar que temporizadores pendientes
-    // continúen modificando el juego abandonado.
     gameFinished = true;
 
-    // Quitar el tema visual del minijuego.
     clearGameTheme();
 
-    // Ocultar el juego y mostrar la página principal.
     gameArea.classList.add("hidden");
     document.querySelector("main").classList.remove("hidden");
 
-    // Actualizar los candados de los juegos.
     updateGameCards();
 
-    // Regresar al comienzo de la página.
     window.scrollTo(0, 0);
 }
 
@@ -1365,8 +1357,6 @@ function navigateToSection(sectionId) {
 
     if (!currentUser) return;
 
-    // Si estamos dentro de un minijuego,
-    // primero regresamos a la página principal.
     if (!gameArea.classList.contains("hidden")) {
         showHome();
     }
