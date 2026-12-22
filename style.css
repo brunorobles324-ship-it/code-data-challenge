@@ -31,8 +31,18 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #f4f7ff, #f9f5ff, #f0fbff);
-    background-attachment: fixed;
+    background:
+        linear-gradient(
+            rgba(247, 249, 252, 0.78),
+            rgba(247, 249, 252, 0.78)
+        ),
+        url("imagenes/decoraciones.png");
+
+    background-repeat: no-repeat, no-repeat;
+    background-position: center center, center center;
+    background-size: cover, cover;
+    background-attachment: fixed, fixed;
+
     color: var(--text);
 }
 
@@ -135,6 +145,7 @@ nav a:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 30px;
     overflow: hidden;
     box-shadow: 0 15px 40px rgba(67, 86, 150, 0.09);
 }
@@ -168,6 +179,11 @@ nav a:hover {
     z-index: 1;
 }
 
+.hero-content {
+    flex: 1;
+    min-width: 0;
+}
+
 .tag {
     color: var(--blue);
     font-size: 11px;
@@ -194,14 +210,39 @@ nav a:hover {
     margin-bottom: 28px;
 }
 
+/* ROBOT PROGRAMADOR */
+
 .hero-icon {
-    font-size: 100px;
-    font-weight: bold;
-    color: var(--blue);
-    background: linear-gradient(135deg, #e4eaff, #eee3ff);
-    padding: 40px;
-    border-radius: 25px;
-    box-shadow: 0 12px 35px #7185e52b;
+    flex: 0 0 38%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-icon img {
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(55, 75, 140, 0.15));
+    animation: robotFloat 4s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes robotFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
 }
 
 .main-button {
@@ -443,7 +484,6 @@ nav a:hover {
 /* =========================================
    6. NUEVOS JUEGOS Y SISTEMA DE CANDADOS
 ========================================= */
-
 
 /* ETIQUETA DE BLOQUEO */
 
@@ -885,7 +925,6 @@ nav a:hover {
    9. COLORES INDIVIDUALES DE LOS JUEGOS
 ========================================= */
 
-
 /* PROGRAMACION */
 
 .theme-programming .game-area {
@@ -1312,10 +1351,15 @@ footer h3 {
 
     .hero {
         padding: 30px;
+        gap: 20px;
     }
 
     .hero-icon {
-        display: none;
+        flex: 0 0 35%;
+    }
+
+    .hero-icon img {
+        max-width: 280px;
     }
 
     .games-grid {
@@ -1323,7 +1367,38 @@ footer h3 {
     }
 }
 
+
 @media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll, scroll;
+        background-size: cover, cover;
+        background-position: center center, center center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 22px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-icon {
+        flex: none;
+        width: 100%;
+    }
+
+    .hero-icon img {
+        max-width: 230px;
+    }
 
     .game-area {
         padding: 15px;
@@ -1347,6 +1422,7 @@ footer h3 {
         flex-direction: column;
     }
 }
+
 
 @media (max-width: 520px) {
 
