@@ -37,25 +37,15 @@
                 </button>
             </div>
 
-            <!-- FORMULARIO DE INICIO DE SESIÓN -->
-
             <form id="loginForm" onsubmit="loginUser(event)">
 
                 <label for="loginEmail">Correo electrónico</label>
-                <input
-                    type="email"
-                    id="loginEmail"
-                    placeholder="Ingresa tu correo"
-                    required
-                >
+                <input type="email" id="loginEmail"
+                    placeholder="Ingresa tu correo" required>
 
                 <label for="loginPassword">Contraseña</label>
-                <input
-                    type="password"
-                    id="loginPassword"
-                    placeholder="Ingresa tu contraseña"
-                    required
-                >
+                <input type="password" id="loginPassword"
+                    placeholder="Ingresa tu contraseña" required>
 
                 <button type="submit" class="auth-button">
                     Ingresar
@@ -63,34 +53,21 @@
 
             </form>
 
-            <!-- FORMULARIO DE REGISTRO -->
-
-            <form id="registerForm" class="hidden" onsubmit="registerUser(event)">
+            <form id="registerForm" class="hidden"
+                onsubmit="registerUser(event)">
 
                 <label for="registerName">Nombre</label>
-                <input
-                    type="text"
-                    id="registerName"
-                    placeholder="Ingresa tu nombre"
-                    required
-                >
+                <input type="text" id="registerName"
+                    placeholder="Ingresa tu nombre" required>
 
                 <label for="registerEmail">Correo electrónico</label>
-                <input
-                    type="email"
-                    id="registerEmail"
-                    placeholder="Ingresa tu correo"
-                    required
-                >
+                <input type="email" id="registerEmail"
+                    placeholder="Ingresa tu correo" required>
 
                 <label for="registerPassword">Contraseña</label>
-                <input
-                    type="password"
-                    id="registerPassword"
+                <input type="password" id="registerPassword"
                     placeholder="Crea una contraseña"
-                    minlength="4"
-                    required
-                >
+                    minlength="4" required>
 
                 <button type="submit" class="auth-button">
                     Crear mi cuenta
@@ -108,18 +85,28 @@
 
     </section>
 
-    <!-- BARRA DE NAVEGACION -->
+    <!-- BARRA DE NAVEGACIÓN -->
 
     <header class="navbar hidden">
 
-        <a href="#inicio" class="logo">
+        <a href="#inicio" class="logo"
+            onclick="showHome(); return false;">
             CODE<span>&</span>DATA
         </a>
 
         <nav>
-            <a href="#inicio">Inicio</a>
-            <a href="#juegos">Juegos</a>
-            <a href="#progreso">Mi progreso</a>
+            <a href="#inicio"
+                onclick="showHome(); return false;">
+                Inicio
+            </a>
+
+            <a href="#juegos">
+                Juegos
+            </a>
+
+            <a href="#progreso">
+                Mi progreso
+            </a>
         </nav>
 
         <div class="user-points">
@@ -128,8 +115,7 @@
 
     </header>
 
-
-    <!-- PRESENTACION PRINCIPAL -->
+    <!-- PRESENTACIÓN PRINCIPAL -->
 
     <main id="inicio" class="hidden">
 
@@ -158,14 +144,17 @@
 
             </div>
 
+            <!-- IMAGEN DEL ROBOT -->
+
             <div class="hero-icon">
-                &lt;/&gt;
+                <img
+                    src="imagenes/robot-programador.png"
+                    alt="Robot programador de CODE & DATA CHALLENGE">
             </div>
 
         </section>
 
-
-        <!-- ESTADISTICAS -->
+        <!-- ESTADÍSTICAS -->
 
         <section class="stats">
 
@@ -189,8 +178,7 @@
 
         </section>
 
-
-        <!-- SECCION DE JUEGOS -->
+        <!-- SECCIÓN DE JUEGOS -->
 
         <section class="games-section" id="juegos">
 
@@ -207,7 +195,6 @@
                 </p>
 
             </div>
-
 
             <div class="games-grid">
 
@@ -228,7 +215,6 @@
 
                 </article>
 
-
                 <article class="game-card">
 
                     <div class="game-icon">🗄️</div>
@@ -245,7 +231,6 @@
                     </button>
 
                 </article>
-
 
                 <article class="game-card">
 
@@ -264,7 +249,6 @@
 
                 </article>
 
-
                 <article class="game-card">
 
                     <div class="game-icon">🧠</div>
@@ -281,7 +265,6 @@
                     </button>
 
                 </article>
-
 
                 <article class="game-card">
 
@@ -304,14 +287,13 @@
 
         </section>
 
-
         <!-- PROGRESO DEL ESTUDIANTE -->
 
         <section class="progress-section" id="progreso">
 
             <span class="tag">TU ACTIVIDAD</span>
 
-            <h2>Mi progreso</h2>
+            <h2 id="progressTitle">Mi progreso</h2>
 
             <div class="progress-card">
 
@@ -342,8 +324,7 @@
 
     </main>
 
-
-    <!-- AREA DONDE SE MOSTRARAN LOS JUEGOS -->
+    <!-- ÁREA DE JUEGOS -->
 
     <section class="game-area hidden" id="gameArea">
 
@@ -363,8 +344,7 @@
 
     </section>
 
-
-    <!-- PIE DE PAGINA -->
+    <!-- PIE DE PÁGINA -->
 
     <footer class="hidden">
 
@@ -378,10 +358,22 @@
             Proyecto educativo | 2026
         </p>
 
-    </footer>
+        <div class="footer-credits">
 
+            <h4>Derechos de autor</h4>
+
+            <p><strong>Integrantes:</strong></p>
+
+            <p>Martin Robles</p>
+            <p>jehycop Mora</p>
+            <p>Jose Murilo</p>
+
+        </div>
+
+    </footer>
 
     <script src="script.js"></script>
 
 </body>
+
 </html>
