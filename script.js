@@ -1,7 +1,7 @@
 
 // ==========================================
 // CODE & DATA CHALLENGE
-// SISTEMA DE JUEGOS, CUENTAS Y DESBLOQUEOS
+// SISTEMA COMPLETO DE JUEGOS, CUENTAS Y DESBLOQUEOS
 // ==========================================
 
 
@@ -29,7 +29,7 @@ gameScore.classList.add("game-score");
 
 
 // ==========================================
-// 2. CONFIGURACION DE JUEGOS Y DESBLOQUEOS
+// 2. CONFIGURACIÓN DE JUEGOS
 // ==========================================
 
 const games = [
@@ -38,40 +38,35 @@ const games = [
         title: "Reto de depuración",
         description: "Encuentra errores en pequeños fragmentos de código.",
         icon: "🐞",
-        level: 10,
-        theme: "debugging"
+        level: 10
     },
     {
         id: "logic",
         title: "Desafío de lógica",
         description: "Resuelve problemas utilizando tu razonamiento.",
         icon: "🧠",
-        level: 20,
-        theme: "logic"
+        level: 20
     },
     {
         id: "sqlmaster",
         title: "Maestro de bases de datos",
         description: "Demuestra tus conocimientos sobre SQL y datos.",
         icon: "🗄️",
-        level: 30,
-        theme: "sqlmaster"
+        level: 30
     },
     {
         id: "algorithms",
         title: "Desafío de algoritmos",
         description: "Aprende a organizar instrucciones para resolver problemas.",
         icon: "⚙️",
-        level: 40,
-        theme: "algorithms"
+        level: 40
     },
     {
         id: "final",
         title: "Reto final",
         description: "Pon a prueba todo lo que has aprendido.",
         icon: "🏆",
-        level: 50,
-        theme: "final"
+        level: 50
     }
 ];
 
@@ -374,7 +369,7 @@ const finalQuestions = [
     ...debuggingQuestions,
     ...logicQuestions,
     ...sqlMasterQuestions
-].sort(() => Math.random() - 0.5);
+];
 
 
 // ==========================================
@@ -452,7 +447,7 @@ function registerUser(event) {
 
 
 // ==========================================
-// 6. INICIAR SESION
+// 6. INICIAR SESIÓN
 // ==========================================
 
 function loginUser(event) {
@@ -484,7 +479,7 @@ function loginUser(event) {
 
 
 // ==========================================
-// 7. ENTRAR A LA PAGINA
+// 7. ENTRAR A LA PÁGINA
 // ==========================================
 
 function enterApp() {
@@ -531,7 +526,7 @@ function enterApp() {
 
 
 // ==========================================
-// 8. CREAR LAS CINCO TARJETAS NUEVAS
+// 8. CREAR LAS TARJETAS DE LOS NUEVOS JUEGOS
 // ==========================================
 
 function createNewGameCards() {
@@ -545,7 +540,7 @@ function createNewGameCards() {
         const card = document.createElement("article");
 
         card.id = `card-${game.id}`;
-        card.className = `game-card extra-game-card ${isGameUnlocked(game.id) ? "unlocked-game" : "locked-game"}`;
+        card.className = "game-card extra-game-card";
         card.dataset.game = game.id;
 
         card.innerHTML = `
@@ -557,7 +552,10 @@ function createNewGameCards() {
 
             <p>${game.description}</p>
 
-            <button type="button" onclick="startGame('${game.id}')"></button>
+            <button
+                type="button"
+                onclick="startGame('${game.id}')">
+            </button>
         `;
 
         grid.appendChild(card);
@@ -596,7 +594,7 @@ function updateGameCards() {
 
 
 // ==========================================
-// 10. GUARDAR EL PROGRESO DEL USUARIO
+// 10. GUARDAR EL PROGRESO
 // ==========================================
 
 function saveUserProgress() {
@@ -619,7 +617,7 @@ function saveUserProgress() {
 
 
 // ==========================================
-// 11. CERRAR SESION
+// 11. CERRAR SESIÓN
 // ==========================================
 
 function logoutUser() {
@@ -650,7 +648,7 @@ function logoutUser() {
 
 
 // ==========================================
-// 12. RECUPERAR LA SESION
+// 12. RECUPERAR LA SESIÓN
 // ==========================================
 
 function initializeAuth() {
@@ -666,6 +664,8 @@ function initializeAuth() {
             enterApp();
             return;
         }
+
+        localStorage.removeItem("cdcCurrentUser");
     }
 
     currentUser = null;
@@ -732,6 +732,13 @@ function startGame(game) {
 
     if (quizGames[game]) {
         currentQuestions = quizGames[game][0];
+
+        if (game === "final") {
+            currentQuestions = [...currentQuestions].sort(
+                () => Math.random() - 0.5
+            );
+        }
+
         showQuiz(currentQuestions, quizGames[game][1]);
     }
     else if (game === "ordering") {
@@ -768,7 +775,8 @@ function showQuiz(questions, title) {
 
             <div class="answer-list">
                 ${q.answers.map((answer, index) => `
-                    <button class="answer-button"
+                    <button
+                        class="answer-button"
                         onclick="checkQuizAnswer(${index})">
                         ${answer}
                     </button>
@@ -777,7 +785,9 @@ function showQuiz(questions, title) {
 
             <div id="feedback" class="game-feedback"></div>
 
-            <button id="nextButton" class="next-button hidden"
+            <button
+                id="nextButton"
+                class="next-button hidden"
                 onclick="nextQuizQuestion()">
                 Siguiente pregunta →
             </button>
@@ -788,7 +798,7 @@ function showQuiz(questions, title) {
 
 
 // ==========================================
-// 15. EXPLICACION DE RESPUESTAS
+// 15. EXPLICACIÓN DE RESPUESTAS
 // ==========================================
 
 function showIncorrectExplanation(question, feedbackId) {
@@ -824,7 +834,9 @@ function checkQuizAnswer(answerIndex) {
     const question = currentQuestions[currentQuestion];
     const buttons = document.querySelectorAll(".answer-button");
 
-    buttons.forEach(button => button.disabled = true);
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
 
     if (answerIndex === question.correct) {
         currentScore += 20;
@@ -846,10 +858,14 @@ function checkQuizAnswer(answerIndex) {
 // ==========================================
 
 function nextQuizQuestion() {
+    if (gameFinished) return;
+
     currentQuestion++;
 
     if (currentQuestion < currentQuestions.length) {
-        const title = document.querySelector(".game-panel h2")?.textContent || "Desafío";
+        const title =
+            document.querySelector(".game-panel h2")?.textContent || "Desafío";
+
         showQuiz(currentQuestions, title);
     } else {
         finishGame(currentScore);
@@ -858,7 +874,7 @@ function nextQuizQuestion() {
 
 
 // ==========================================
-// 18. JUEGO: ORDENA EL CODIGO
+// 18. JUEGO: ORDENA EL CÓDIGO
 // ==========================================
 
 function showOrderingGame() {
@@ -894,7 +910,8 @@ function showOrderingGame() {
 
             <div class="answer-list" id="codeOptions">
                 ${shuffled.map((line, index) => `
-                    <button class="answer-button"
+                    <button
+                        class="answer-button"
                         onclick="selectCodeLine(${index})">
                         ${line}
                     </button>
@@ -909,11 +926,15 @@ function showOrderingGame() {
 
             <p id="feedback" class="game-feedback"></p>
 
-            <button class="next-button" onclick="checkOrderingGame()">
+            <button
+                class="next-button"
+                onclick="checkOrderingGame()">
                 Comprobar código
             </button>
 
-            <button class="back-button" onclick="showOrderingGame()">
+            <button
+                class="back-button"
+                onclick="showOrderingGame()">
                 Reiniciar
             </button>
 
@@ -937,6 +958,8 @@ function selectCodeLine(index) {
 }
 
 function checkOrderingGame() {
+    if (gameFinished) return;
+
     const feedback = document.getElementById("feedback");
 
     if (window.selectedOrder.length !== window.correctOrder.length) {
@@ -967,7 +990,7 @@ function checkOrderingGame() {
 
 
 // ==========================================
-// 19. JUEGO: MEMORIA INFORMATICA
+// 19. JUEGO: MEMORIA INFORMÁTICA
 // ==========================================
 
 function showMemoryGame() {
@@ -1004,7 +1027,8 @@ function showMemoryGame() {
 
             <div class="memory-grid">
                 ${cards.map((card, index) => `
-                    <button class="memory-card"
+                    <button
+                        class="memory-card"
                         id="memory-${index}"
                         onclick="flipMemoryCard(${index})">
                         ?
@@ -1072,7 +1096,7 @@ function flipMemoryCard(index) {
 // ==========================================
 
 function startTimerGame() {
-    currentQuestions = programmingQuestions;
+    currentQuestions = [...programmingQuestions];
     currentQuestion = 0;
     currentScore = 0;
     timeLeft = 30;
@@ -1094,6 +1118,12 @@ function startTimerGame() {
     showTimerQuestion();
 
     currentTimer = setInterval(() => {
+        if (gameFinished) {
+            clearInterval(currentTimer);
+            currentTimer = null;
+            return;
+        }
+
         timeLeft--;
 
         const display = document.getElementById("timerDisplay");
@@ -1120,7 +1150,8 @@ function showTimerQuestion() {
 
         <div class="answer-list">
             ${q.answers.map((answer, index) => `
-                <button class="answer-button"
+                <button
+                    class="answer-button"
                     onclick="answerTimerQuestion(${index})">
                     ${answer}
                 </button>
@@ -1154,7 +1185,9 @@ function answerTimerQuestion(answerIndex) {
     currentQuestion++;
 
     if (currentQuestion >= currentQuestions.length) {
-        setTimeout(() => finishGame(currentScore), 1800);
+        setTimeout(() => {
+            if (!gameFinished) finishGame(currentScore);
+        }, 1800);
     } else {
         setTimeout(() => {
             if (!gameFinished) showTimerQuestion();
@@ -1192,7 +1225,11 @@ function finishGame(score) {
     gamesPlayed++;
 
     const newLevel = getLevel();
-    const newlyUnlocked = getNewlyUnlockedGames(oldLevel, newLevel);
+
+    const newlyUnlocked = getNewlyUnlockedGames(
+        oldLevel,
+        newLevel
+    );
 
     saveUserProgress();
     updateStats();
@@ -1202,10 +1239,13 @@ function finishGame(score) {
     if (newlyUnlocked.length > 0) {
         unlockMessage = `
             <div class="unlock-notification">
+
                 <h3>🎉 ¡Nuevos juegos desbloqueados!</h3>
+
                 ${newlyUnlocked.map(game => `
                     <p>🔓 ${game.title}</p>
                 `).join("")}
+
             </div>
         `;
     } else if (newLevel > oldLevel) {
@@ -1233,7 +1273,9 @@ function finishGame(score) {
 
             ${unlockMessage}
 
-            <button class="next-button" onclick="showHome()">
+            <button
+                class="next-button"
+                onclick="showHome()">
                 Volver a los juegos →
             </button>
 
@@ -1245,7 +1287,7 @@ function finishGame(score) {
 
 
 // ==========================================
-// 23. ACTUALIZAR ESTADISTICAS Y NIVEL
+// 23. ACTUALIZAR ESTADÍSTICAS Y NIVEL
 // ==========================================
 
 function updateStats() {
@@ -1258,6 +1300,10 @@ function updateStats() {
     document.getElementById("gamesPlayed").textContent = gamesPlayed;
     document.getElementById("totalPoints").textContent = points;
     document.getElementById("userLevel").textContent = level;
+
+    // Mostrar el nombre del usuario en el título del progreso.
+    document.getElementById("progressTitle").textContent =
+        currentUser ? currentUser.name : "Mi progreso";
 
     document.getElementById("progressLevel").textContent =
         `Nivel ${level}`;
@@ -1283,26 +1329,61 @@ function updateStats() {
 
 
 // ==========================================
-// 24. VOLVER A LA PAGINA PRINCIPAL
+// 24. VOLVER A LA PÁGINA PRINCIPAL
 // ==========================================
 
 function showHome() {
+
+    // Detener cualquier cronómetro activo.
     clearInterval(currentTimer);
     currentTimer = null;
 
+    // Evitar que temporizadores pendientes
+    // continúen modificando el juego abandonado.
+    gameFinished = true;
+
+    // Quitar el tema visual del minijuego.
     clearGameTheme();
 
+    // Ocultar el juego y mostrar la página principal.
     gameArea.classList.add("hidden");
     document.querySelector("main").classList.remove("hidden");
 
+    // Actualizar los candados de los juegos.
     updateGameCards();
 
+    // Regresar al comienzo de la página.
     window.scrollTo(0, 0);
 }
 
 
 // ==========================================
-// 25. INICIAR EL SISTEMA
+// 25. NAVEGACIÓN DE LA PÁGINA
+// ==========================================
+
+function navigateToSection(sectionId) {
+
+    if (!currentUser) return;
+
+    // Si estamos dentro de un minijuego,
+    // primero regresamos a la página principal.
+    if (!gameArea.classList.contains("hidden")) {
+        showHome();
+    }
+
+    const section = document.getElementById(sectionId);
+
+    if (section) {
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+
+// ==========================================
+// 26. INICIAR EL SISTEMA
 // ==========================================
 
 initializeAuth();
